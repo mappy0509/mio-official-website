@@ -1,0 +1,68 @@
+.main {
+    padding-top: 100px;
+    padding-bottom: 5rem;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.header {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.date {
+    font-family: var(--font-sans);
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.title {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: normal;
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+}
+
+.imageWrapper {
+    margin-bottom: 3rem;
+    width: 100%;
+}
+
+.image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.content {
+    font-family: var(--font-serif);
+    line-height: 2;
+    font-size: 1.05rem;
+    margin-bottom: 4rem;
+    color: var(--foreground);
+    white-space: pre-wrap;
+}
+
+.backLink {
+    text-align: center;
+}
+
+.backLink a {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    color: var(--muted);
+    transition: color 0.3s;
+    letter-spacing: 0.05em;
+}
+
+.backLink a:hover {
+    color: var(--foreground);
+    text-decoration: underline;
+}

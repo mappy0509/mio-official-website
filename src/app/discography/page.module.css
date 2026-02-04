@@ -1,0 +1,101 @@
+.main {
+    padding-top: 100px;
+    /* Header space */
+    padding-bottom: 5rem;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.pageTitle {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 4rem;
+    font-weight: normal;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+}
+
+.grid {
+    display: flex;
+    flex-direction: column;
+    gap: 5rem;
+}
+
+.item {
+    display: flex;
+    gap: 4rem;
+    align-items: flex-start;
+}
+
+.imageWrapper {
+    flex: 0 0 300px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    /* For zoom effect */
+}
+
+.image {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: sepia(0.2) contrast(0.9);
+    transition: transform 0.6s ease, filter 0.3s ease;
+}
+
+.item:hover .image {
+    transform: scale(1.05);
+    filter: sepia(0) contrast(1);
+}
+
+.info {
+    flex: 1;
+}
+
+.title {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    font-weight: normal;
+}
+
+.meta {
+    font-family: var(--font-sans);
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+}
+
+.trackList {
+    list-style: none;
+    font-family: var(--font-serif);
+    margin-bottom: 2rem;
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+.description {
+    font-family: var(--font-serif);
+    line-height: 1.8;
+    color: var(--foreground);
+}
+
+@media (max-width: 768px) {
+    .item {
+        flex-direction: column;
+        gap: 2rem;
+        align-items: center;
+        text-align: center;
+    }
+
+    .imageWrapper {
+        flex: 0 0 auto;
+        width: 250px;
+    }
+}

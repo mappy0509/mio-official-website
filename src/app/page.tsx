@@ -1,66 +1,53 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import HeroSlider from '@/components/HeroSlider';
+import Link from 'next/link';
+import FadeIn from '@/components/FadeIn';
+import { news } from '@/data/content';
+import styles from './page.module.css';
 
 export default function Home() {
+  const latestNews = news.slice(0, 3); // Top 3 news
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className={styles.main}>
+      <HeroSlider />
+
+      <section className={styles.section}>
+        <FadeIn>
+          <div className={styles.container}>
+            <h2 className={styles.sectionTitle}>Latest News</h2>
+            <div className={styles.newsList}>
+              {latestNews.map((item, index) => (
+                <FadeIn key={item.id} delay={index * 0.1}>
+                  <article className={styles.newsItem}>
+                    <span className={styles.date}>{item.date}</span>
+                    <Link href={`/news/${item.id}`} className={styles.newsTitle}>
+                      {item.title}
+                    </Link>
+                  </article>
+                </FadeIn>
+              ))}
+            </div>
+            <div className={styles.moreLink}>
+              <Link href="/news">ニュース一覧を見る &rarr;</Link>
+            </div>
+          </div>
+        </FadeIn>
+      </section>
+
+      <section className={styles.section}>
+        <div className={styles.container}>
+          <FadeIn>
+            <h2 className={styles.sectionTitle}>About</h2>
+            <p className={styles.aboutText}>
+              風が吹き、私は歌う。<br />
+              日常の忘れ去られた小さな瞬間を切り取って。
+            </p>
+            <div className={styles.moreLink}>
+              <Link href="/history">プロフィールを見る &rarr;</Link>
+            </div>
+          </FadeIn>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
